@@ -1,7 +1,7 @@
 {
-  "name": "jev",
-  "version": "0.1.0",
-  "description": "Where TypeSafe AI's Jev decision model fits, and how to design, integrate, calibrate and ship it: fit check, brownfield scanner, calibration harness, PRD template.",
+  "name": "decision-model",
+  "version": "0.2.0",
+  "description": "Where a decision model fits, and how to design, integrate, calibrate and ship it. Calibrated on TypeSafe AI's Jev: fit check, brownfield scanner, calibration harness, PRD template.",
   "author": { "name": "Abhishek Sharma" },
   "license": "MIT",
   "keywords": ["jev", "typesafe", "system-one", "decision-model", "llm-as-judge", "evals", "guardrails", "routing", "calibration"]

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS = os.path.join(ROOT, "skills", "jev", "scripts")
+SCRIPTS = os.path.join(ROOT, "skills", "decision-model", "scripts")
 sys.path.insert(0, SCRIPTS)
 import optimize_questions as oq  # noqa: E402
 from calibrate import split_of  # noqa: E402

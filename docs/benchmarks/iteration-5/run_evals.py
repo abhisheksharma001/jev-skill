@@ -5,7 +5,8 @@ Runners: `cursor` (Cursor Agent CLI, default; HOME is a private temp dir so no p
 including an installed jev, is visible; env stripped of keys; sandbox on) or `codex` (Codex CLI).
 
 Each run gets its own empty directory holding only the fixture files the prompt names, plus, for
-with_skill, a copy of skills/jev under ./skill/jev. Codex runs with `--sandbox workspace-write`
+with_skill, a copy of skills/decision-model (skills/jev until 2026-12-27) under ./skill/jev, the in-run
+path round 5 used, kept so the prompt line stays the same. Codex runs with `--sandbox workspace-write`
 (no network) and `--ephemeral`. Output: <out>/<eval-name>/<config>/run-<n>/outputs/result.md.
 
 Usage: python3 run_evals.py --out <workspace>/iteration-5 [--runner cursor|codex] [--runs 3] [--parallel 8] [--model M]
@@ -79,7 +80,7 @@ def one(ev, config, n, out, model, runner="cursor"):
         (shutil.copytree if src.is_dir() else shutil.copy2)(src, dst)
     prompt = ev["prompt"].replace("<repo>", "./repo") + TAIL
     if config == "with_skill":
-        shutil.copytree(REPO / "skills" / "jev", work / "skill" / "jev", ignore=shutil.ignore_patterns("evals", "__pycache__"))
+        shutil.copytree(REPO / "skills" / "decision-model", work / "skill" / "jev", ignore=shutil.ignore_patterns("evals", "__pycache__"))
         prompt = SKILL_LINE + prompt
     env = None
     if runner == "cursor":
@@ -143,7 +144,7 @@ def main():
     BASE = a.base
     os.makedirs(BASE, exist_ok=True)
     out = Path(a.out)
-    evals = json.load(open(REPO / "skills/jev/evals/evals.json"))["evals"]
+    evals = json.load(open(REPO / "skills/decision-model/evals/evals.json"))["evals"]
     for ev in evals:
         d = out / NAMES[ev["id"]]
         d.mkdir(parents=True, exist_ok=True)

@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS = os.path.join(ROOT, "skills", "jev", "scripts")
+SCRIPTS = os.path.join(ROOT, "skills", "decision-model", "scripts")
 sys.path.insert(0, SCRIPTS)
 import claude_code_router as router  # noqa: E402
 

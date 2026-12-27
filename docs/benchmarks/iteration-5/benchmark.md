@@ -1,5 +1,7 @@
 # Skill Benchmark: jev, round 5
 
+> Rename note (2026-12-27): the skill is now `decision-model` in `skills/decision-model/`. This file is a record of the run, so it keeps the name and paths used then (`jev`, `skills/jev/`).
+
 **Runner**: Cursor Agent CLI, model `composer-2.5`, both configurations (headless, `--force`, no TypeSafe key)
 **Date**: runs and grading 2026-11-11/12
 **Evals**: 1, 2, 3, 4 from `skills/jev/evals/evals.json` (3 runs each per configuration, 24 runs)

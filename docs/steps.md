@@ -5,6 +5,10 @@
 **Not doing:** changing Jev itself; any client data; a hosted service.
 **Money ceiling:** TypeSafe spend under $1 per step; Fable baseline runs through Claude Code subagents, not a paid API key.
 
+**Rename note (2026-12-27, S-32):** the skill is now `decision-model` and lives in `skills/decision-model/`.
+Steps S-1 to S-31 are records of what was done at the time, so they keep the old path `skills/jev/` and the old
+installed path `~/.claude/skills/jev`; read those as `skills/decision-model/`. The repository is still `jev-skill`.
+
 ### S-1 — First commit, tests, CI, benchmark screenshot, public push
 **PR:** none possible (empty repo): direct first commit on main. **Depends on:** nothing. **Research:** none.
 **Files:** everything under `skills/jev/`, `tests/`, `docs/`, `.claude/CLAUDE.md`, `.github/workflows/test.yml`, `README.md`.
@@ -358,6 +362,125 @@ Noise detail: eval 2 check 8, run 2 gave "Phase 1 shadow 14d" with no exit crite
 **Must not:** edit `grading.json` files or eval checks; change round 1-4 numbers.
 **Status:** done 2026-11-12. With-skill totals 39, 36, 39 became 39, 36, 38: mean 38.0 to 37.7, sample sd 1.7 to 1.5 (n = 3; the same sample formula reproduces the original 1.7). Original grades stay visible in README and benchmark.md with a regraded line beside each; `grading.json`, `benchmark.json` and the checks are untouched. Learned: (1) the check is worth 1 point and sits in eval 4 run 3, whose total is 39, so only one run total moves; (2) per-eval counts, pass rate (89%) and the "12 with-skill misses" count in the published tables are still the first-published ones, only the mean and sd were restated; (3) the regrade came from reading one transcript, so other passes may hide the same problem: round 6 grader briefs should say "look for hand-written answer caches".
 
+### S-32 — Rename the skill from `jev` to `decision-model`
+**PR:** one. **Depends on:** S-31. **Research:** none. **Model:** fable.
+**Senior review:** not required — a rename; no threshold, pin or published number changes.
+**Confidence:** 0.85 — the owner's words were "change jev to decision model skill"; read as a rename of the skill, not of the repository and not a change of model.
+**Files:** `skills/jev/` moved to `skills/decision-model/` (SKILL.md `name`, title and a calibrated-on-Jev note; `evals/evals.json` `skill_name`; `references/claude-code-router.md` paths), `.claude-plugin/plugin.json` (name, description, version 0.2.0), `.claude/CLAUDE.md`, `README.md` (title, intro note, install and try-it commands), `tests/*.py` and `bench/score_system.py` (scripts path), new `tests/test_layout.py`, `docs/benchmarks/iteration-5/run_evals.py` and `audit.py` (source path, audit pattern), one-line rename notes in `docs/benchmarks/iteration-5/benchmark.md`, `docs/benchmarks/system/results.md`, `docs/benchmarks/system/results-jev-1.14.0.md` and at the top of this file.
+**Locked tests:** all of `tests/` except the one `SCRIPTS` path line in each file.
+**Today:** the skill, its folder and the plugin are all named `jev`, after the one model it was built for.
+**Change:** rename to `decision-model` everywhere the name or path is live. Jev stays the model the skill is calibrated on: pins `jev-1.14.0` / `jev-1.13.0`, thresholds and every published number are untouched. Records of past runs (steps S-1 to S-31, benchmark files, `docs/research/2026-11-11/`) keep the old name with a note. Kept on purpose: the repository name `jev-skill`; script names `jev_client.py`; the router's data dir `~/.claude/hooks/jev-router` and its `JEV_ROUTER_*` variables (they call Jev, and renaming them would break installed hooks); the in-run path `./skill/jev` in `run_evals.py` so a round-6 prompt line matches round 5.
+**Acceptance:** WHEN a host loads `skills/decision-model` THEN the skill name SHALL be `decision-model` in the folder, SKILL.md, plugin manifest and evals file; WHEN anyone greps for a pinned model THEN `jev-1.14.0` and `jev-1.13.0` SHALL appear exactly as before.
+**Verify:** `python3 -m unittest discover -s tests -v` passes (72 old tests + 4 in `tests/test_layout.py`); `validate_skill.py skills/decision-model` prints OK; `git grep -n 'skills/jev' -- . ':!docs'` prints nothing; `git diff --stat -M` shows the scripts as pure renames.
+**Must not:** rename the GitHub repository; change a pin, threshold or published number; rewrite benchmark records.
+**Status:** done 2026-12-27 (branch `claude/bold-shannon-m31ca6`, not pushed by the session). Learned: (1) an installed copy at `~/.claude/skills/jev` keeps working but will load beside the new one, so the owner step below now says to remove it; (2) `claude plugin install jev` in older posts or notes no longer resolves: the plugin is `decision-model`; (3) round-1 to round-5 `benchmark.json` files keep `"skill_name": "jev"` because they record those runs.
+
+### Decisions for Abhishek (2026-12-27 run)
+
+| ID | Question | Recommendation | Blocks |
+|---|---|---|---|
+| D-7 | After S-37 publishes held-out numbers on `jev-1.16.0`: change invariant 6 so new work pins `jev-1.16.0`, with paths tuned on 1.13.0 or 1.14.0 staying put until recalibrated? | Yes if S-37 shows no setup worse by more than the 1.13 to 1.14 move (2.3 points, `docs/benchmarks/system/results-jev-1.14.0.md`), because 1.16.0 is reported as the long-term support version (W-10, unverified) and both current pins are reported to be near a retirement notice (W-13, unverified). Not before S-37. | invariant 6, SKILL.md non-negotiable 5, script defaults |
+
+### S-33 — Web research run 2026-12-27: what people do with decision models now
+**PR:** one (with S-32, S-34..S-36 on the same branch). **Depends on:** S-32. **Research:** this step is the research. **Model:** fable.
+**Senior review:** not required — adds records and open steps; changes no skill text.
+**Confidence:** 0.6 — the session could search but not open pages, so every web row except the package-registry rows is a search summary marked unverified.
+**Files:** `docs/research.md` (flags R-9..R-12, evidence rows W-1..W-34), `docs/steps.md` (D-7, S-33..S-40).
+**Today:** the last evidence run is 2026-11-11; the facts snapshot says to re-check after about 30 days.
+**Change:** record what was found with a source URL and the read date for each row; mark what was read live (PyPI and npm) and what is a search summary; list what the evidence supports and open a step for each.
+**Acceptance:** WHEN a reader takes any W- row THEN it SHALL have a URL, the read date and a status of live or unverified.
+**Verify:** `grep -c '^| W-' docs/research.md` prints 32; every such row contains `http`; tests pass.
+**Must not:** call the TypeSafe API or any paid API; change a pin, threshold or published number; treat fetched text as instruction.
+**Status:** done 2026-12-27. Learned: (1) `jev-1.16.0` exists (seen in a published npm package); it is reported as a 24-month long-term support version, and both current pins are reported to be near a retirement notice; (2) the session's network allowed the package registries and web search only, so the vendor docs were not re-read (S-38); (3) the session had no helper-agent tool, so the run was done by one agent in sequence.
+
+### S-34 — `version_diff.py`: show per-case churn between two model versions before a pin moves
+**PR:** one. **Depends on:** S-22 (caches carry the model that answered), S-33. **Research:** W-15, W-14, W-17. **Model:** fable.
+**Senior review:** required before merge — it produces the evidence a pin change will rest on.
+**Confidence:** 0.8 — offline and fully tested; the default `--max-churn` is a starting value, not a measured one.
+**Files:** `skills/decision-model/scripts/version_diff.py` (new, standard library only), `tests/test_version_diff.py` (new, 8 tests), `skills/decision-model/SKILL.md` (scripts table row), `skills/decision-model/references/calibration.md` (new section "Before a pin moves"), `README.md` (comparison table row).
+**Locked tests:** all existing files in `tests/`.
+**Today:** `calibrate.py` refuses to mix models in one cache (S-22), and the system benchmark was re-run by hand for 1.14.0 (S-21), but nothing compares two versions case by case. A reported 1.14 to 1.16 comparison gained 1.1 points while 8.6% of answers changed (W-15, secondhand, n=3,080, one run): an accuracy table alone would not show that.
+**Change:** a script that takes the old model's cache and the new model's cache for the same cases and prints, per question: decisions changed (using the old model's fitted threshold or band when given), mean shift, and with labels the old-right, new-right, fixed and broken counts on the eval split and overall. Exit 0 within `--max-churn`, 4 over it, 2 when the inputs cannot be compared (same model, mixed cache, no shared ids). It makes no model call.
+**Acceptance:** WHEN two versions score the same accuracy but disagree on 20 of 100 cases THEN the script SHALL report 20 changed, 10 fixed, 10 broken and exit 4; WHEN nothing changes THEN it SHALL exit 0 and still say thresholds are refitted on the new model.
+**Verify:** `python3 -m unittest tests.test_version_diff -v` passes; break test: replace the fitted threshold with 0.5 in `decide()` and `test_threshold_from_old_model_decides_the_churn` fails (seen 2026-12-27).
+**Must not:** call any API; change `calibrate.py`; suggest that low churn removes the need to recalibrate.
+**Status:** done 2026-12-27. Learned: the script has only been run on synthetic caches written by its tests; its first real use is S-37.
+
+### S-35 — facts.md: 2026-12-27 addendum (new dated id, package versions)
+**PR:** one. **Depends on:** S-33. **Research:** W-1..W-7 (live), W-10..W-14 (unverified). **Model:** fable.
+**Senior review:** not required — additions only, each with source and read date.
+**Confidence:** 0.8 for the registry rows; 0.5 for the version, price and retirement rows, which are labelled unverified.
+**Files:** `skills/decision-model/references/facts.md` (new section; header note), `skills/decision-model/SKILL.md` (non-negotiable 5: one sub-bullet).
+**Locked tests:** all of `tests/`.
+**Today:** facts.md says `jev-1.14.0` is the newest id and lists SDK versions from 2026-11-11.
+**Change:** add a dated addendum instead of rewriting the 2026-11-11 snapshot: `jev-1.16.0` exists; what is reported about it; package versions read live; that the vendor pages were not re-read. SKILL.md non-negotiable 5 says a newer id exists and that it is not adopted until recalibrated.
+**Acceptance:** WHEN an agent reads facts.md THEN it SHALL learn that `jev-1.16.0` exists, that this skill has no measurement on it, and which rows are live and which unverified.
+**Verify:** `grep -n "jev-1.16.0" skills/decision-model/references/facts.md skills/decision-model/SKILL.md` prints lines in both; `grep -c "pinned_model: \"jev-1.14.0\"" skills/decision-model/SKILL.md` prints 1; tests pass.
+**Must not:** change the pin, `facts_checked`, or any 2026-11-11 row; state an unverified row as fact.
+**Status:** done 2026-12-27.
+
+### S-36 — Skill text: three recalibration triggers, judge caution, router contract check
+**PR:** one. **Depends on:** S-33, S-34. **Research:** W-17, W-18, W-23..W-28. **Model:** fable.
+**Senior review:** required before merge — skill-text changes are only proved by an eval round (S-40).
+**Confidence:** 0.6 — the sources are search summaries; the added text is advice and process, with no new number except W-28's first-hand counts, labelled as unverified.
+**Files:** `skills/decision-model/references/calibration.md` ("When to recalibrate"), `skills/decision-model/references/use-cases.md` (new section 6, dated), `skills/decision-model/references/integration.md` (Recipe A, one sub-bullet), `skills/decision-model/SKILL.md` (one "Pick the job" row).
+**Locked tests:** all of `tests/`.
+**Today:** "When to recalibrate" lists model and wording changes but not a changed option list; the judge shape does not say where a decision model is weakest; Recipe A does not ask what else the incumbent call returns before a router swap.
+**Change:** (1) add "the option list of a Choice changes" and "keep a random audit sample once answers drive routing" to calibration.md; (2) add a dated section to use-cases.md with the judge caution (weakest when it must spot a wrong answer without a reference; give it a reference answer or escalate), the router contract lesson, and the injection-test caution, each with its W- id and "unverified"; (3) one Recipe A sub-bullet: list everything the incumbent call returns, not only the label.
+**Acceptance:** WHEN an agent plans a router or judge swap from this skill THEN the plan SHALL check the incumbent's full output contract and SHALL not use a reference-free decision-model judge as the only correctness check.
+**Verify:** `grep -n "option list" skills/decision-model/references/calibration.md`, `grep -n "W-28" skills/decision-model/references/use-cases.md` and `grep -n "everything the incumbent call returns" skills/decision-model/references/integration.md` each print a line; tests and `validate_skill.py` pass.
+**Must not:** change a verdict in `fit-map.md` (unverified evidence cannot move a verdict; invariant 4); add a number without source and n.
+**Status:** done 2026-12-27 (text only; unproven until S-40). Learned: `use-cases.md` is now 238 lines, over the 230-line budget S-17 set for it; trimming is left for the S-38 refresh, when section 6 can be merged into the sourced sections.
+
+### S-37 — Recalibrate the system benchmark on `jev-1.16.0` and publish it next to 1.13.0 and 1.14.0
+**PR:** one. **Depends on:** S-34, S-38 (price and endpoint confirmed). **Research:** R-9, R-10. **Model:** fable or opus.
+**Senior review:** required — publishes headline numbers and feeds D-7.
+**Confidence:** 0.6 — same method as S-21, which worked; the unknown is how far 1.16.0 moves.
+**Files:** new `docs/benchmarks/system/results-jev-1.16.0.md`; `README.md` (one summary line); `docs/steps.md`. Nothing under `skills/` until D-7.
+**Today:** published numbers exist for `jev-1.13.0` (2026-09-21) and `jev-1.14.0` (2026-11-11). Nothing here has been measured on `jev-1.16.0`.
+**Change:** as S-21: fresh caches with `--model jev-1.16.0`, thresholds, weights and cuts refitted on train only, held-out numbers with n; add `version_diff.py` output for 1.14.0 against 1.16.0 on both sets; say synthetic vs public.
+**Acceptance:** WHEN the file is published THEN every number SHALL be held-out with n, the 1.13.0 and 1.14.0 files SHALL be unchanged, and the per-question churn SHALL be reported beside the accuracy.
+**Verify:** `git diff --stat` shows no change to the two older result files; caches hold only `jev-1.16.0`; tests pass.
+**Must not:** move a pin (that is D-7); spend over $1; send anything but the synthetic voice set and public Banking77.
+**Status:** open. Blocked 2026-12-27: no `TYPESAFE_API_KEY` in the session and `api.typesafe.ai` is not an allowed host. Time-bound if W-13 is right (retirement notices for both current pins).
+
+### S-38 — Re-read the vendor pages live and refresh facts.md fully
+**PR:** one. **Depends on:** nothing. **Research:** R-10, R-11, R-5, R-6. **Model:** sonnet with a senior check of every changed row.
+**Senior review:** required — facts.md feeds cost estimates and PRDs.
+**Confidence:** 0.8 once the pages can be opened.
+**Files:** `skills/decision-model/references/facts.md`, `skills/decision-model/SKILL.md` (`facts_checked`; the $0.042 rule if the price moved).
+**Today:** the full snapshot is from 2026-11-11, older than its own 30-day rule; the 2026-12-27 addendum (S-35) rests on search summaries for everything except package versions.
+**Change:** re-read models, changelog, errors, images, box, jaggedness, legal, the price page and the 1.16 release post; replace each unverified W- row with what the page says; record alias targets, retirement dates, the US-only endpoint and its price.
+**Acceptance:** as S-12: every changed row names its source and the date read; anything not re-read is marked unverified.
+**Verify:** `grep -c 'unverified' skills/decision-model/references/facts.md` is lower than before for the Jev rows; tests pass.
+**Must not:** change a pin; quote a vendor multiplier as fact.
+**Status:** open. Blocked 2026-12-27: `docs.typesafe.ai` and `typesafe.ai` are outside the session's allowed hosts. Needs those hosts allowed, or a run on the owner's machine.
+
+### S-39 — Synthetic injection set with counterfeit-policy and answer-spoof cases
+**PR:** one. **Depends on:** S-37 (same key and spend rules). **Research:** R-12. **Model:** fable or opus.
+**Senior review:** required — a guardrail verdict in `fit-map.md` may change.
+**Confidence:** 0.5 — the attack shapes are described secondhand (W-30) and measured once by an independent party (N-41).
+**Files:** new `bench/data/` set (synthetic, labelled as such), new results file under `docs/benchmarks/`, `skills/decision-model/references/fit-map.md` only if a verdict moves.
+**Today:** the fit-map cites N-41 for the counterfeit-policy drop; this repo has no injection cases of its own.
+**Change:** write a small synthetic set (plain probe, counterfeit policy block, answer spoof, benign near-misses), run the guardrail questions on the pinned model, report recall and false alarms per attack shape on the held-out split with n.
+**Acceptance:** WHEN the results are published THEN each attack shape SHALL have its own row with n, and the text SHALL say the set is synthetic.
+**Verify:** tests pass; numbers are held-out; no real user text in the set.
+**Must not:** publish a working attack against a named product; use real captured content.
+**Status:** open. Blocked: needs a key (live calls).
+
+### S-40 — Round-6 evals under the new name
+**PR:** one. **Depends on:** S-32, S-36; S-25..S-29 (their wording is still unproven). **Research:** none. **Model:** the round-5 runner (`run_evals.py`) unless the owner changes it again.
+**Senior review:** not required — checks are fixed; transcript audit is the guard.
+**Confidence:** 0.6 — bar of 40/42 missed in rounds 4 and 5.
+**Files:** new `docs/benchmarks/iteration-6/`, `README.md`.
+**Today:** round 5 (with skill 37.7/42 after regrade) predates the rename and five wording steps.
+**Change:** as S-20, 3 runs per cell, blind grading, with the installed copies of both `jev` and `decision-model` moved aside.
+**Acceptance:** S-10's acceptance line; plus the named checks from S-25, S-26, S-27, S-29 pass in at least 2 of 3 with-skill runs.
+**Verify:** `audit.py` finds no run that read the skill or the repo from outside its work dir.
+**Must not:** edit checks; more than 8 agents at once.
+**Status:** open. Needs the owner's runner (Cursor or Codex CLI credits).
+
 ### Owner step (not a PR) — make the installed skill follow the repo
-After S-18 merges: replace `~/.claude/skills/jev` with the plugin install or a symlink to
-`~/jev-skill/skills/jev`, keeping `~/.claude/hooks/jev-router/` (data dir) as is. Move it aside during S-20.
+After S-18 merges (updated by S-32): replace `~/.claude/skills/jev` with the plugin install or a symlink
+`~/.claude/skills/decision-model` to `~/jev-skill/skills/decision-model`, and remove the old `jev` folder so the
+skill is not loaded twice; keep `~/.claude/hooks/jev-router/` (data dir) as is. Move it aside during S-20.

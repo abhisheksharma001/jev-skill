@@ -42,11 +42,11 @@ Nothing runs until **you** add a hook entry. Claude Code's auto mode refuses to 
 itself (self-modification), so you add it, via `/hooks` or by hand. Back the file up first.
 
 1. Get the script to a stable path. Pick one:
-   - **Plugin install:** the script ships inside the plugin at `skills/jev/scripts/claude_code_router.py`
+   - **Plugin install:** the script ships inside the plugin at `skills/decision-model/scripts/claude_code_router.py`
      (find the plugin folder under `~/.claude/plugins/`). That folder can change on plugin update, so copy
      the script out, as below.
-   - **Manual install:** clone this repo and use `skills/jev/scripts/claude_code_router.py` from the clone,
-     or from `~/.claude/skills/jev/scripts/` if you copied the skill there.
+   - **Manual install:** clone this repo and use `skills/decision-model/scripts/claude_code_router.py` from the clone,
+     or from `~/.claude/skills/decision-model/scripts/` if you copied the skill there.
 2. Create the data dir and set the mode (replace `<path-to>` with where the script is):
    ```bash
    mkdir -p ~/.claude/hooks/jev-router && echo shadow > ~/.claude/hooks/jev-router/mode

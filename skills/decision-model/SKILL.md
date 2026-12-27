@@ -1,5 +1,5 @@
 ---
-name: jev
+name: decision-model
 description: Decide where TypeSafe AI's Jev decision model (System One; typed yes/no, pick-one and rating answers with probabilities, no text generation) fits in a system, then design, integrate, calibrate and ship it. Use whenever the user mentions Jev, TypeSafe, System One, decision models, or wants to cut the cost, latency or inconsistency of LLM calls that only classify, route, gate, triage, moderate, rerank, score or judge (LLM-as-judge, evals, guardrails, intent routing, call QA, log or ticket triage), whether adding it to an existing codebase, mid-project, building from scratch, wiring it into n8n-style workflows, or writing a PRD for it. Also use for "should this be an LLM call at all?" questions. Complements TypeSafe's official skill, which covers API usage but not fit assessment, calibration, brownfield rollout or PRDs.
 license: MIT
 compatibility: Scripts need Python 3.9+ (standard library only). Live calls need TYPESAFE_API_KEY and network access to api.typesafe.ai. Everything except live calls works offline.
@@ -9,7 +9,12 @@ metadata:
   pinned_model: "jev-1.14.0"
 ---
 
-# jev
+# decision-model
+
+This skill is calibrated on one decision model, TypeSafe AI's Jev: every number, threshold and pinned
+id below is Jev's. The method (fit check, literal questions, calibration, fallback) carries to other
+decision models; the numbers do not, so measure again on any other model. The skill was named `jev`
+until 2026-12-27.
 
 Jev answers typed questions about text and returns a probability with each answer. It is roughly
 100x cheaper than a frontier LLM call and its answers barely vary between runs, but it cannot write,
@@ -38,6 +43,7 @@ quoting anyone's numbers, including the ones in this skill.
 | Build something new around Jev | Recipe C: pipeline of decisions and generations, judge everything cheap, thresholds as config | `references/integration.md` |
 | Write or fix questions | One judgement per question, literal wording, criteria on both sides | `references/question-design.md` |
 | "What threshold?" / false alarms | Calibrate on labelled cases with a held-out split | `references/calibration.md` |
+| "A new model version is out, should we move?" / the pinned id is being retired | Answer the same cases with both versions, read the per-case churn, refit, then move pin and thresholds together | `references/calibration.md` ("Before a pin moves") |
 | Accuracy is poor / "make it as good as a frontier model" / "multi-Jev" | Three levers: rewrite the question from its misses, multi-Jev with fitted weights, cascade on the unsure share | `references/optimization.md` |
 | A PRD or spec for a Jev integration | Fill the template from fit verdict and calibration plan | `assets/prd-template.md` |
 | "What are people using decision models for?" / which shape fits / Jev vs OpenAI Decisions API vs a classifier | Shapes that win, use cases by area, where it lost, choosing an API | `references/use-cases.md` |
@@ -124,6 +130,9 @@ not work (paraphrase voting added nothing).
    - The SDK default is `jev-latest`, which moves.
    - A path already tuned on `jev-1.13.0` stays on `jev-1.13.0` until recalibrated on 1.14.0.
    - `jev-1.13.0` is still accepted by the API (`references/facts.md`, 2026-11-11).
+   - A newer id, `jev-1.16.0`, exists (seen 2026-12-27). Nothing in this skill is measured on it, so do
+     not move a pin to it until `scripts/version_diff.py` and a fresh calibration say what changes
+     (`references/calibration.md`, "Before a pin moves").
 6. **Fallback from day one.**
    - Single closed vendor, limits "can change without notice".
    - The seam in `references/integration.md` makes the fallback cheap.
@@ -148,6 +157,7 @@ needed.
 | `scripts/calibrate.py` | Labelled cases in; cost-weighted thresholds, three-way bands, and train/eval TPR/TNR out. Caches answers so re-scoring is free. Warns when n is too small. |
 | `scripts/optimize_questions.py` | `misses` writes a packet of TRAIN-only failures for you to read and rewrite from; `compare` accepts a rewrite only if train loss drops beyond noise, and prints eval for both. It never calls an LLM: you are the rewriter. |
 | `scripts/ensemble.py` | Multi-Jev. Several questions in one call vote on one label; weights are fitted on train (logistic, stdlib). For Choice members it prints accuracy by top-2 margin, which sets the cascade cut. |
+| `scripts/version_diff.py` | Before a pin moves: takes the old model's answer cache and the new model's for the same cases, and prints how many decisions changed per question, with fixed and broken counts when labels are given. No model call. Exit 4 means churn is over `--max-churn`. |
 | `scripts/claude_code_router.py` | Optional Claude Code `UserPromptSubmit` hook: suggests a skill per prompt (helper-model tier hint only with `JEV_ROUTER_TIER=on`). Opt-in, `shadow` (log only) by default, sends redacted prompt text and installed skills' descriptions and SKILL.md excerpts to TypeSafe. |
 
 The key is read from `TYPESAFE_API_KEY`.

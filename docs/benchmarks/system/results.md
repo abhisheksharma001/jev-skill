@@ -1,5 +1,7 @@
 # System benchmark: how close can a Jev system get to a frontier model?
 
+> Rename note (2026-12-27): the skill is now `decision-model` in `skills/decision-model/`. This file is a record of the run, so it keeps the name and paths used then (`jev`, `skills/jev/`).
+
 Run 2026-09-21, model `jev-1.13.0`. "Fable" = Claude Fable 5.1 judging the same held-out cases, labels hidden,
 run through Claude Code subagents (predictions are committed beside this file; not reproducible from an API key).
 Thresholds, weights and escalation cuts were fitted on the train split only. Every number below is held-out.
