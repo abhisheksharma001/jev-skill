@@ -129,6 +129,9 @@ not work (paraphrase voting added nothing).
    - The SDK default is `jev-latest`, which moves.
    - A path already tuned on `jev-1.13.0` stays on `jev-1.13.0` until recalibrated on 1.14.0.
    - `jev-1.13.0` is still accepted by the API (`references/facts.md`, 2026-11-11).
+   - A newer id, `jev-1.16.0`, exists (seen 2026-12-27). Nothing in this skill is measured on it, so do
+     not move a pin to it until `scripts/version_diff.py` and a fresh calibration say what changes
+     (`references/calibration.md`, "Before a pin moves").
 6. **Fallback from day one.**
    - Single closed vendor, limits "can change without notice".
    - The seam in `references/integration.md` makes the fallback cheap.

@@ -16,6 +16,9 @@ extracted them from the page. Rows without a date in their source column were la
 
 Every row names its source and the date it was read. A table with a single source says so above the table.
 
+**2026-12-27:** a newer dated id, `jev-1.16.0`, exists. See "Addendum 2026-12-27" at the end before quoting
+the Model ids, Price or SDK rows below, which are still the 2026-11-11 snapshot.
+
 ## Identity
 Source for this section: https://typesafe.ai/blog/dont-call-it-a-decision-model (2026-11-03; read 2026-11-11,
 unverified: extracted by a small model) and https://docs.typesafe.ai/models.md (read 2026-11-11, live).
@@ -203,3 +206,30 @@ Rows were read 2026-09-21 unless a source says 2026-11-11.
 - OpenAI Decisions API latency: vendor claims only; no independent measurement.
 - The Noul half of the consistency cookbook; the nine newer cookbooks' numbers.
 - Independent test reports cited as `N-nn` (languages, option order, near-ties, price per token, rival wins).
+
+## Addendum 2026-12-27 (partial re-check; the vendor pages were NOT re-read)
+The session that made this check could read the PyPI and npm registries and web search summaries, but could
+not open `docs.typesafe.ai`, `typesafe.ai` or any news page. "live" below means read from the registry on
+2026-12-27. "unverified" means a search summary of the page named in `docs/research.md` (rows `W-nn`) in the
+repo: do not put those into a PRD or a cost estimate without re-reading the vendor page.
+
+| Item | What changed | Source (read 2026-12-27) | Status |
+|---|---|---|---|
+| Newest dated id | **`jev-1.16.0` exists.** It appears in the type file and README of `@ai-sdk/typesafe-ai` 3.0.59 (published 2026-12-23) | registry.npmjs.org/@ai-sdk%2ftypesafe-ai (W-1) | live |
+| What 1.16 is | Reported: released 2026-12-16 as the first long-term support version, served until at least 2028-12-16 with 12 months' retirement notice; no `jev-1.15` found; no benchmarks published with it | W-10, W-14 | unverified |
+| This skill and 1.16 | **No measurement here on `jev-1.16.0`.** New work still pins `jev-1.14.0`; paths tuned on `jev-1.13.0` stay there. The pin moves only after a calibration run (repo steps S-37, D-7). To test it yourself: `references/calibration.md`, "Before a pin moves" | this repo | n/a |
+| Aliases | Reported: `jev-latest` still resolves to 1.14.0 and `jev-preview` to 1.16.0; sources differ. Another reason never to ship an alias | W-12 | unverified |
+| Retirement of 1.13.0 and 1.14.0 | Reported: notices expected within about a month of 2026-12-16; 60 days' warning intended for 1.13.0 and 30 days for 1.14.0. Check the changelog before planning on either id past early 2027 | W-13 | unverified |
+| Price | Reported for 1.16: $0.021 per 1M input tokens until 2026-12-31, then $0.042; output free; a US-only endpoint at 1.1 times the price. The $0.042 rule of thumb above is unchanged for 1.13 and 1.14 as far as known | W-11 | unverified |
+| Version change evidence | Reported, secondhand, one run per version: Banking77 n=3,080, 1.16 80.9% vs 1.14 79.8%, with the answer changed on 8.6% of messages; support router n=280, 96.4% vs 94.6% | W-15 | unverified |
+| PyPI `typesafe-sdk` | 0.7.6 (2026-11-25); **Python >= 3.11** (was >= 3.10); default model string still `jev-latest`, so override it | pypi.org/pypi/typesafe-sdk/json (W-2) | live |
+| npm `@typesafe-ai/sdk` | unchanged: 0.7.0 (2026-10-14), Node >= 22 | registry.npmjs.org (W-3) | live |
+| PyPI `langchain-typesafe` | 0.1.0 (2026-11-11), Python >= 3.11. `langchain_typesafe.experimental.middleware` is deprecated since 0.1.0 and removed in 0.2.0: import the middleware from `langchain.agents.middleware` and pass `classifier=TypeSafeClassifier()`. Default model string `jev-latest` | pypi.org/pypi/langchain-typesafe/json (W-4) | live |
+| npm `@langchain/typesafe` | 0.1.0 (2026-11-11), Node >= 20 | registry.npmjs.org (W-4) | live |
+| npm `@ai-sdk/typesafe-ai` | 3.0.59 (2026-12-23), Node >= 22 | registry.npmjs.org (W-1) | live |
+| `dspy`, `pydantic-ai-slim` | 3.5.1 (2026-12-18); 2.84.0 (2026-12-23). Versions only; the TypeSafe adapters were not re-read | pypi.org (W-5) | live (version only) |
+| n8n official node | unchanged: 0.10.0 (2026-10-20) | registry.npmjs.org (W-6) | live |
+| MCP | Still no MCP server published by TypeSafe found (no `@typesafe-ai/mcp` on npm). Community packages last published 2026-09-21 to 2026-10-17; each npm one carries `jev-latest` in its README or code, so set a dated id if you use one | registry.npmjs.org, pypi.org (W-7); W-34 | live (packages); unverified (no official server) |
+
+Not re-checked on 2026-12-27: rate limits, context, errors, the jaggedness page, cookbooks, every legal row,
+gateways, and the Alternatives table.
