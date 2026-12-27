@@ -14,6 +14,7 @@ Read `fit-map.md` for verdicts. This file is for picking a shape and spotting th
 3. Creative patterns worth teaching
 4. Where it lost, and why
 5. Choosing a decision API
+6. Added 2026-12-27 (unverified)
 
 ## 1. The shapes that win
 
@@ -201,3 +202,37 @@ Format: what works / strength / the gotcha.
 No independent head-to-head of Jev vs the OpenAI Decisions API exists in this repo's evidence register. One small
 suite (n likely 48) scored GPT-6 Luna Decisions 95.8% vs Jev 89.6% (N-83, low confidence).
 Measure both on your own labelled cases before choosing.
+
+## 6. Added 2026-12-27 (unverified: search summaries, pages not opened)
+
+IDs (W-x) point to `docs/research.md` in the repo. None of this changes a verdict in `fit-map.md`:
+unverified evidence cannot. Use it to decide what to test.
+
+**Judging: weakest where it must spot a wrong answer with no reference.**
+- Several preprints agree in direction (W-23, W-24, W-25; sample sizes not seen): decision models
+  are close to LLM judges on preference and rubric judgments, and fall well behind a judge that
+  reasons when correctness has to be worked out without a reference answer.
+- So: give the judge question a reference answer or the checkable facts in `state`, or keep an LLM
+  judge for correctness and use the decision model for coverage (every trace) with the unsure and
+  failed ones escalated.
+- In CI, block on deterministic checks; a judge score blocks a merge only at a threshold calibrated
+  on labelled cases, never at 0.5 (W-26 shows a 0.5 gate in the wild; W-27).
+
+**Routing: the incumbent's contract can be larger than its label.**
+- One team switched a production router to Jev after 27 of 28 labelled examples were right, and
+  reverted 23 minutes later (W-28, first-hand, unverified). The old generative router could return a
+  free value (a city name); a decision model can only pick from a menu, so the candidates had to be
+  resolved first. On 65 end-to-end scenarios run three times, 33 passed all three runs with Jev
+  against 38 with the incumbent, and they kept the incumbent.
+- So: before a swap, list everything the incumbent call returns, and run the end-to-end suite, not
+  only the labelled routing set.
+
+**Injection tests: the plain probe overstates safety.**
+- A preprint reports that a test built on "ignore previous instructions" rates these models nearly
+  immune, while policy-shaped text and fake pipeline artifacts in `state` move the answer (W-30;
+  measured independently for the counterfeit-policy case in N-41).
+- So: a guardrail test set includes a counterfeit policy block and a spoofed "previous answer", and
+  the guardrail is never the only control.
+
+**A new model version changes answers, not only the average.** See `calibration.md`, "Before a pin
+moves", and `scripts/version_diff.py` (W-15).

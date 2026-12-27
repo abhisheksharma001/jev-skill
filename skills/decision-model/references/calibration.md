@@ -65,10 +65,18 @@ but gives no method. This is the method.
 ## When to recalibrate
 - `response.model` changes (alias moved, or you changed the pin)
 - Question or criteria wording changes, including "harmless" suffixes
+- The option list of a Choice changes (an option added, removed, renamed or re-described)
 - You switch gateway or provider
 - New language, new client, new channel
 - Input distribution shifts (middle-band share or fallback disagreement rate rises)
 - A fixed interval otherwise (monthly is a sane default)
+
+The first three are changes you make yourself, so they need a rule, not a detector: no change to the
+model id, a question or an option list reaches traffic without a calibration run in the same change.
+Once Jev's answers drive routing, the cases a human sees are no longer a random sample (only the
+escalated ones get looked at), so keep a small random audit sample of the confident answers and label
+it. Middle-band share and similar label-free signals are early warnings, not proof of an accuracy
+change. (Practitioner advice, unverified: `docs/research.md` W-17, W-18 in the repo.)
 
 ## Before a pin moves (a new model version)
 A new version can score higher overall and still change many individual answers. One secondhand

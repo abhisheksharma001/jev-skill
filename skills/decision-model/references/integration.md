@@ -59,6 +59,10 @@ Goal: replace or pre-screen LLM calls that make *decisions*, without changing be
    Aim for 50+ to start, 200+ before publishing accuracy. Redact PII or use synthetic cases until data
    terms are cleared.
 5. **Add the seam** (section 1) behind a flag that defaults to off. No behaviour change yet.
+   - Before replacing a router or classifier call, list everything the incumbent call returns, not
+     only the label. A generative call can return a free value (a name, an id, a reason); Jev can only
+     pick from a closed menu, so the candidates must be resolved in code first. Run the end-to-end
+     suite on the swap, not only the labelled set.
    - When the deliverable is a plan, write the pin in these words: pin `jev-1.14.0`, never
      `jev-latest`; log `response.model` on every call; alert when it differs from the pin; recalibrate
      before trusting thresholds after any change.

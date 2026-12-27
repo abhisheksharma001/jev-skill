@@ -423,14 +423,14 @@ Noise detail: eval 2 check 8, run 2 gave "Phase 1 shadow 14d" with no exit crite
 **PR:** one. **Depends on:** S-33, S-34. **Research:** W-17, W-18, W-23..W-28. **Model:** fable.
 **Senior review:** required before merge — skill-text changes are only proved by an eval round (S-40).
 **Confidence:** 0.6 — the sources are search summaries; the added text is advice and process, with no new number except W-28's first-hand counts, labelled as unverified.
-**Files:** `skills/decision-model/references/calibration.md` ("When to recalibrate"), `skills/decision-model/references/use-cases.md` (new section 6, dated), `skills/decision-model/references/integration.md` (Recipe A, one sub-bullet).
+**Files:** `skills/decision-model/references/calibration.md` ("When to recalibrate"), `skills/decision-model/references/use-cases.md` (new section 6, dated), `skills/decision-model/references/integration.md` (Recipe A, one sub-bullet), `skills/decision-model/SKILL.md` (one "Pick the job" row).
 **Locked tests:** all of `tests/`.
 **Today:** "When to recalibrate" lists model and wording changes but not a changed option list; the judge shape does not say where a decision model is weakest; Recipe A does not ask what else the incumbent call returns before a router swap.
 **Change:** (1) add "the option list of a Choice changes" and "keep a random audit sample once answers drive routing" to calibration.md; (2) add a dated section to use-cases.md with the judge caution (weakest when it must spot a wrong answer without a reference; give it a reference answer or escalate), the router contract lesson, and the injection-test caution, each with its W- id and "unverified"; (3) one Recipe A sub-bullet: list everything the incumbent call returns, not only the label.
 **Acceptance:** WHEN an agent plans a router or judge swap from this skill THEN the plan SHALL check the incumbent's full output contract and SHALL not use a reference-free decision-model judge as the only correctness check.
 **Verify:** `grep -n "option list" skills/decision-model/references/calibration.md`, `grep -n "W-28" skills/decision-model/references/use-cases.md` and `grep -n "everything the incumbent call returns" skills/decision-model/references/integration.md` each print a line; tests and `validate_skill.py` pass.
 **Must not:** change a verdict in `fit-map.md` (unverified evidence cannot move a verdict; invariant 4); add a number without source and n.
-**Status:** done 2026-12-27 (text only; unproven until S-40).
+**Status:** done 2026-12-27 (text only; unproven until S-40). Learned: `use-cases.md` is now 238 lines, over the 230-line budget S-17 set for it; trimming is left for the S-38 refresh, when section 6 can be merged into the sourced sections.
 
 ### S-37 — Recalibrate the system benchmark on `jev-1.16.0` and publish it next to 1.13.0 and 1.14.0
 **PR:** one. **Depends on:** S-34, S-38 (price and endpoint confirmed). **Research:** R-9, R-10. **Model:** fable or opus.

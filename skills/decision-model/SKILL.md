@@ -43,6 +43,7 @@ quoting anyone's numbers, including the ones in this skill.
 | Build something new around Jev | Recipe C: pipeline of decisions and generations, judge everything cheap, thresholds as config | `references/integration.md` |
 | Write or fix questions | One judgement per question, literal wording, criteria on both sides | `references/question-design.md` |
 | "What threshold?" / false alarms | Calibrate on labelled cases with a held-out split | `references/calibration.md` |
+| "A new model version is out, should we move?" / the pinned id is being retired | Answer the same cases with both versions, read the per-case churn, refit, then move pin and thresholds together | `references/calibration.md` ("Before a pin moves") |
 | Accuracy is poor / "make it as good as a frontier model" / "multi-Jev" | Three levers: rewrite the question from its misses, multi-Jev with fitted weights, cascade on the unsure share | `references/optimization.md` |
 | A PRD or spec for a Jev integration | Fill the template from fit verdict and calibration plan | `assets/prd-template.md` |
 | "What are people using decision models for?" / which shape fits / Jev vs OpenAI Decisions API vs a classifier | Shapes that win, use cases by area, where it lost, choosing an API | `references/use-cases.md` |
