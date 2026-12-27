@@ -70,6 +70,29 @@ but gives no method. This is the method.
 - Input distribution shifts (middle-band share or fallback disagreement rate rises)
 - A fixed interval otherwise (monthly is a sane default)
 
+## Before a pin moves (a new model version)
+A new version can score higher overall and still change many individual answers. One secondhand
+report on Jev 1.16 against 1.14 (Banking77, n=3,080, one run per version; unverified, `docs/research.md`
+W-15 in the repo) gave +1.1 accuracy points with 8.6% of answers changed. An accuracy table hides that.
+
+1. Keep the old pin serving. Answer the same labelled cases with the candidate into a **fresh** cache:
+   ```bash
+   python3 scripts/calibrate.py --cases cases.jsonl --questions questions.json \
+           --model <candidate dated id> --answers answers.new.cache.jsonl --out thresholds.new.json
+   ```
+2. Compare case by case, using the thresholds the old model runs with:
+   ```bash
+   python3 scripts/version_diff.py --old answers.cache.jsonl --new answers.new.cache.jsonl \
+           --cases cases.jsonl --thresholds thresholds.json
+   ```
+   - It prints decisions changed per question, and with labels: old right, new right, fixed, broken.
+   - Exit 4 means a question is over `--max-churn` (default 0.02, a starting value, not a measured
+     one: set it from what one changed decision costs).
+   - It makes no model call, and low churn does not skip step 3.
+3. Read the changed cases, then ship `thresholds.new.json` with the new pin, both in one change.
+   Report the eval rows for both versions with n.
+4. Never reuse a threshold across versions, and never let an alias (`jev-latest`) make the move for you.
+
 ## Honest reporting rules
 - Report eval-split numbers with n. Never report train numbers as accuracy.
 - Say whether cases are synthetic or real.

@@ -23,6 +23,7 @@ what it leaves out:
 | Finding candidates in an existing codebase | no | `scripts/find_decision_calls.py` |
 | Getting accuracy toward a frontier model (question rewriting with a referee, multi-Jev, cascade) | no | `scripts/optimize_questions.py`, `scripts/ensemble.py`, `references/optimization.md` |
 | Calibration method (thresholds, held-out split, three-way bands) | "evaluate on your data" | `scripts/calibrate.py` + `references/calibration.md` |
+| Moving to a new model version (per-case churn between two versions, before the pin moves) | "pin the model id" | `scripts/version_diff.py` |
 | Brownfield / mid-project / greenfield rollout recipes | no | `references/integration.md` |
 | PRD template | no | `assets/prd-template.md` |
 | Dated facts, failure modes, evidence strength | no | `references/facts.md`, `references/fit-map.md` |
