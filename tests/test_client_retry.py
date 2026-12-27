@@ -12,7 +12,7 @@ import unittest
 import urllib.error
 from unittest import mock
 
-SCRIPTS = os.path.join(os.path.dirname(__file__), "..", "skills", "jev", "scripts")
+SCRIPTS = os.path.join(os.path.dirname(__file__), "..", "skills", "decision-model", "scripts")
 sys.path.insert(0, SCRIPTS)
 import jev_client  # noqa: E402
 

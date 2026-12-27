@@ -5,6 +5,10 @@
 **Not doing:** changing Jev itself; any client data; a hosted service.
 **Money ceiling:** TypeSafe spend under $1 per step; Fable baseline runs through Claude Code subagents, not a paid API key.
 
+**Rename note (2026-12-27, S-32):** the skill is now `decision-model` and lives in `skills/decision-model/`.
+Steps S-1 to S-31 are records of what was done at the time, so they keep the old path `skills/jev/` and the old
+installed path `~/.claude/skills/jev`; read those as `skills/decision-model/`. The repository is still `jev-skill`.
+
 ### S-1 — First commit, tests, CI, benchmark screenshot, public push
 **PR:** none possible (empty repo): direct first commit on main. **Depends on:** nothing. **Research:** none.
 **Files:** everything under `skills/jev/`, `tests/`, `docs/`, `.claude/CLAUDE.md`, `.github/workflows/test.yml`, `README.md`.
@@ -358,6 +362,20 @@ Noise detail: eval 2 check 8, run 2 gave "Phase 1 shadow 14d" with no exit crite
 **Must not:** edit `grading.json` files or eval checks; change round 1-4 numbers.
 **Status:** done 2026-11-12. With-skill totals 39, 36, 39 became 39, 36, 38: mean 38.0 to 37.7, sample sd 1.7 to 1.5 (n = 3; the same sample formula reproduces the original 1.7). Original grades stay visible in README and benchmark.md with a regraded line beside each; `grading.json`, `benchmark.json` and the checks are untouched. Learned: (1) the check is worth 1 point and sits in eval 4 run 3, whose total is 39, so only one run total moves; (2) per-eval counts, pass rate (89%) and the "12 with-skill misses" count in the published tables are still the first-published ones, only the mean and sd were restated; (3) the regrade came from reading one transcript, so other passes may hide the same problem: round 6 grader briefs should say "look for hand-written answer caches".
 
+### S-32 — Rename the skill from `jev` to `decision-model`
+**PR:** one. **Depends on:** S-31. **Research:** none. **Model:** fable.
+**Senior review:** not required — a rename; no threshold, pin or published number changes.
+**Confidence:** 0.85 — the owner's words were "change jev to decision model skill"; read as a rename of the skill, not of the repository and not a change of model.
+**Files:** `skills/jev/` moved to `skills/decision-model/` (SKILL.md `name`, title and a calibrated-on-Jev note; `evals/evals.json` `skill_name`; `references/claude-code-router.md` paths), `.claude-plugin/plugin.json` (name, description, version 0.2.0), `.claude/CLAUDE.md`, `README.md` (title, intro note, install and try-it commands), `tests/*.py` and `bench/score_system.py` (scripts path), new `tests/test_layout.py`, `docs/benchmarks/iteration-5/run_evals.py` and `audit.py` (source path, audit pattern), one-line rename notes in `docs/benchmarks/iteration-5/benchmark.md`, `docs/benchmarks/system/results.md`, `docs/benchmarks/system/results-jev-1.14.0.md` and at the top of this file.
+**Locked tests:** all of `tests/` except the one `SCRIPTS` path line in each file.
+**Today:** the skill, its folder and the plugin are all named `jev`, after the one model it was built for.
+**Change:** rename to `decision-model` everywhere the name or path is live. Jev stays the model the skill is calibrated on: pins `jev-1.14.0` / `jev-1.13.0`, thresholds and every published number are untouched. Records of past runs (steps S-1 to S-31, benchmark files, `docs/research/2026-11-11/`) keep the old name with a note. Kept on purpose: the repository name `jev-skill`; script names `jev_client.py`; the router's data dir `~/.claude/hooks/jev-router` and its `JEV_ROUTER_*` variables (they call Jev, and renaming them would break installed hooks); the in-run path `./skill/jev` in `run_evals.py` so a round-6 prompt line matches round 5.
+**Acceptance:** WHEN a host loads `skills/decision-model` THEN the skill name SHALL be `decision-model` in the folder, SKILL.md, plugin manifest and evals file; WHEN anyone greps for a pinned model THEN `jev-1.14.0` and `jev-1.13.0` SHALL appear exactly as before.
+**Verify:** `python3 -m unittest discover -s tests -v` passes (72 old tests + 4 in `tests/test_layout.py`); `validate_skill.py skills/decision-model` prints OK; `git grep -n 'skills/jev' -- . ':!docs'` prints nothing; `git diff --stat -M` shows the scripts as pure renames.
+**Must not:** rename the GitHub repository; change a pin, threshold or published number; rewrite benchmark records.
+**Status:** done 2026-12-27 (branch `claude/bold-shannon-m31ca6`, not pushed by the session). Learned: (1) an installed copy at `~/.claude/skills/jev` keeps working but will load beside the new one, so the owner step below now says to remove it; (2) `claude plugin install jev` in older posts or notes no longer resolves: the plugin is `decision-model`; (3) round-1 to round-5 `benchmark.json` files keep `"skill_name": "jev"` because they record those runs.
+
 ### Owner step (not a PR) — make the installed skill follow the repo
-After S-18 merges: replace `~/.claude/skills/jev` with the plugin install or a symlink to
-`~/jev-skill/skills/jev`, keeping `~/.claude/hooks/jev-router/` (data dir) as is. Move it aside during S-20.
+After S-18 merges (updated by S-32): replace `~/.claude/skills/jev` with the plugin install or a symlink
+`~/.claude/skills/decision-model` to `~/jev-skill/skills/decision-model`, and remove the old `jev` folder so the
+skill is not loaded twice; keep `~/.claude/hooks/jev-router/` (data dir) as is. Move it aside during S-20.

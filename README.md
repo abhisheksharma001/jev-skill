@@ -1,7 +1,12 @@
-# jev-skill
+# decision-model skill
 
-An agent skill for **TypeSafe AI's Jev** decision model. It covers where Jev fits, and how to design,
-integrate, calibrate and ship it.
+An agent skill for **decision models**, calibrated on **TypeSafe AI's Jev**. It covers where a decision
+model fits, and how to design, integrate, calibrate and ship it.
+
+The skill was called `jev` until 2026-12-27 and is now `decision-model` (folder `skills/decision-model`).
+The GitHub repository keeps its name, `jev-skill`. Jev is still the model every measured number here
+comes from: the pinned ids are `jev-1.14.0` for new work and `jev-1.13.0` for paths tuned on it. Nothing
+here has been measured on another vendor's decision model.
 
 Jev answers typed questions about text and returns a probability with each answer. The three question
 types are yes/no, pick one of up to 255 options, and a rating on 2-10 levels. It is about 100x cheaper
@@ -25,7 +30,7 @@ what it leaves out:
 ## Where a decision model is the best tool
 
 Evidence as of 2026-11-11: 186 public records, sorted by who ran the test. Only independent results
-are listed as wins below. Shapes and gotchas: `skills/jev/references/use-cases.md`; every source: `docs/research/2026-11-11/evidence.md`.
+are listed as wins below. Shapes and gotchas: `skills/decision-model/references/use-cases.md`; every source: `docs/research/2026-11-11/evidence.md`.
 
 **Who should use one.** Anyone whose system already asks an LLM to return a label, a yes/no or a
 rating, at volume. If the answer must be written, counted, or reasoned out step by step, keep the LLM.
@@ -270,11 +275,11 @@ Read this with care:
 ```bash
 # Claude Code plugin
 claude plugin marketplace add abhisheksharma001/jev-skill
-claude plugin install jev
+claude plugin install decision-model
 
 # or any Agent Skills host: copy the folder (or symlink it to pick up `git pull` updates)
-cp -r skills/jev ~/.claude/skills/jev
-ln -s "$PWD/skills/jev" ~/.claude/skills/jev
+cp -r skills/decision-model ~/.claude/skills/decision-model
+ln -s "$PWD/skills/decision-model" ~/.claude/skills/decision-model
 ```
 
 Scripts need Python 3.9+ with the standard library only. Nothing in the skill is tied to one user or
@@ -293,16 +298,16 @@ company: every setting comes from the environment.
 The Claude Code router is optional and off until you add the hook yourself. On each prompt it sends the
 first 300 characters of the prompt plus your installed skills' descriptions and short SKILL.md
 excerpts, all redacted, to TypeSafe; read
-[`references/claude-code-router.md`](skills/jev/references/claude-code-router.md) and TypeSafe's
+[`references/claude-code-router.md`](skills/decision-model/references/claude-code-router.md) and TypeSafe's
 current terms before turning it on for work with client data.
 
 ## Try it
 
 ```bash
-python3 skills/jev/scripts/fit_check.py --template > answers.json    # fill in true/false
-python3 skills/jev/scripts/fit_check.py --answers answers.json
-python3 skills/jev/scripts/find_decision_calls.py /path/to/your/repo
-python3 skills/jev/scripts/calibrate.py --cases cases.jsonl --questions q.json --band
+python3 skills/decision-model/scripts/fit_check.py --template > answers.json    # fill in true/false
+python3 skills/decision-model/scripts/fit_check.py --answers answers.json
+python3 skills/decision-model/scripts/find_decision_calls.py /path/to/your/repo
+python3 skills/decision-model/scripts/calibrate.py --cases cases.jsonl --questions q.json --band
 ```
 
 ## Where the content comes from

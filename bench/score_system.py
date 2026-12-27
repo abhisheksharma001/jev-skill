@@ -4,7 +4,7 @@ strong-model prediction file; prints docs/benchmarks/system/results.md content.
 Usage: python3 score_system.py --fable-dir <dir with voice_fable_preds.json, b77_fable_preds.json> [--work <dir>]"""
 import argparse, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "skills", "jev", "scripts"))
+sys.path.insert(0, os.path.join(HERE, "..", "skills", "decision-model", "scripts"))
 from calibrate import split_of, load_jsonl, fit_noul  # noqa: E402
 import ensemble as E  # noqa: E402
 

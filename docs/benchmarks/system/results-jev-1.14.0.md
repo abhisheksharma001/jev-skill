@@ -1,5 +1,7 @@
 # System benchmark on jev-1.14.0 (re-run of the 1.13.0 benchmark)
 
+> Rename note (2026-12-27): the skill is now `decision-model` in `skills/decision-model/`. This file is a record of the run, so it keeps the name and paths used then (`jev`, `skills/jev/`).
+
 Run 2026-11-11, model `jev-1.14.0`. This sits NEXT TO [`results.md`](results.md) (run 2026-09-21, `jev-1.13.0`); the
 1.13.0 numbers there are unchanged. Same held-out cases, same questions and option descriptions, same committed
 Fable predictions (Claude Fable 5.1, labels hidden, run through Claude Code subagents; not reproducible from an API

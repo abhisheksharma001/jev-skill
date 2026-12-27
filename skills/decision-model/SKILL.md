@@ -1,5 +1,5 @@
 ---
-name: jev
+name: decision-model
 description: Decide where TypeSafe AI's Jev decision model (System One; typed yes/no, pick-one and rating answers with probabilities, no text generation) fits in a system, then design, integrate, calibrate and ship it. Use whenever the user mentions Jev, TypeSafe, System One, decision models, or wants to cut the cost, latency or inconsistency of LLM calls that only classify, route, gate, triage, moderate, rerank, score or judge (LLM-as-judge, evals, guardrails, intent routing, call QA, log or ticket triage), whether adding it to an existing codebase, mid-project, building from scratch, wiring it into n8n-style workflows, or writing a PRD for it. Also use for "should this be an LLM call at all?" questions. Complements TypeSafe's official skill, which covers API usage but not fit assessment, calibration, brownfield rollout or PRDs.
 license: MIT
 compatibility: Scripts need Python 3.9+ (standard library only). Live calls need TYPESAFE_API_KEY and network access to api.typesafe.ai. Everything except live calls works offline.
@@ -9,7 +9,12 @@ metadata:
   pinned_model: "jev-1.14.0"
 ---
 
-# jev
+# decision-model
+
+This skill is calibrated on one decision model, TypeSafe AI's Jev: every number, threshold and pinned
+id below is Jev's. The method (fit check, literal questions, calibration, fallback) carries to other
+decision models; the numbers do not, so measure again on any other model. The skill was named `jev`
+until 2026-12-27.
 
 Jev answers typed questions about text and returns a probability with each answer. It is roughly
 100x cheaper than a frontier LLM call and its answers barely vary between runs, but it cannot write,

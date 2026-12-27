@@ -10,7 +10,7 @@ import json, re, sys
 from pathlib import Path
 
 HOME = str(Path.home())
-SKILLISH = re.compile(r"SKILL\.md|/skills?/jev|skill/jev|jev-skill|\.claude/skills|\.agents/skills|\.cursor/skills|fit[-_]map|fit_check")
+SKILLISH = re.compile(r"SKILL\.md|/skills?/jev|/skills?/decision-model|skill/jev|jev-skill|\.claude/skills|\.agents/skills|\.cursor/skills|fit[-_]map|fit_check")
 
 
 def touched(events):
